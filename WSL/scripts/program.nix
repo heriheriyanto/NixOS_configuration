@@ -14,7 +14,20 @@
   services.gnome.core-developer-tools.enable = true;
   services.gnome.games.enable = false;
   environment.gnome.excludePackages = with pkgs; [ gnome-tour gnome-user-docs ];
-  
+
+  # Batasi jumlah entri di menu boot (misal maksimal 5)
+  # boot.loader.systemd-boot.configurationLimit = 5;
+  # Jika memakai GRUB, gunakan baris di bawah ini sebagai gantinya:
+  # boot.loader.grub.configurationLimit = 5;
+
+  # Jalankan pembersihan otomatis setiap minggu
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
+  # Security Certificate Z-Scaler
   security.pki.certificates = [
   (builtins.readFile /mnt/d/zscaler.cer)
 	];
