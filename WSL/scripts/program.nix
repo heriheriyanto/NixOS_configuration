@@ -3,17 +3,16 @@
 { config, lib, pkgs, ... }:
 
 {
-	
-  #activate gnome-desktop	
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
 
-  # To disable installing GNOME's suite of applications
-  # and only be left with GNOME shell.
-  services.gnome.core-apps.enable = true;
-  services.gnome.core-developer-tools.enable = true;
-  services.gnome.games.enable = false;
-  environment.gnome.excludePackages = with pkgs; [ gnome-tour gnome-user-docs ];
+  # Pastikan boot mengecek semua port usb (portable mode)
+  boot.initrd.availableKernelModules = [
+  	"xhci_pci"
+  	"nvme"
+  	"usb_storage"
+  	"usbhid"
+  	"sd_mod"
+  	"uas"
+	];		
 
   # Batasi jumlah entri di menu boot (misal maksimal 5)
   # boot.loader.systemd-boot.configurationLimit = 5;
@@ -26,6 +25,18 @@
   	efiInstallAsRemovable = true; # Wajib agar terbaca di semua PC/laptop via EFI/BOOT/BOOTX64.EFI
 	};
   boot.loader.efi.canTouchEfiVariables = false;
+
+
+  #activate gnome-desktop	
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
+
+  # To disable installing GNOME's suite of applications
+  # and only be left with GNOME shell.
+  services.gnome.core-apps.enable = true;
+  services.gnome.core-developer-tools.enable = true;
+  services.gnome.games.enable = false;
+  environment.gnome.excludePackages = with pkgs; [ gnome-tour gnome-user-docs ];
 
   # Jalankan pembersihan otomatis setiap minggu
   nix.gc = {
