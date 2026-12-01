@@ -19,6 +19,13 @@
   # boot.loader.systemd-boot.configurationLimit = 5;
   # Jika memakai GRUB, gunakan baris di bawah ini sebagai gantinya:
   # boot.loader.grub.configurationLimit = 5;
+  boot.loader.grub = {
+  	enable = true;
+  	device = "nodev";
+  	efiSupport = true;
+  	efiInstallAsRemovable = true; # Wajib agar terbaca di semua PC/laptop via EFI/BOOT/BOOTX64.EFI
+	};
+  boot.loader.efi.canTouchEfiVariables = false;
 
   # Jalankan pembersihan otomatis setiap minggu
   nix.gc = {
